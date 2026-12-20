@@ -7,7 +7,7 @@ def check(exp):
 st.title("Resume Screener App")
 name = st.text_input("Enter name")
 exp = st.number_input("Enter experience", min_value=0, max_value=50)
-skills=input('Enter your skills')
+skills=st.text_input("Enter your skills")
 if st.button("Check"):
     result = check(exp)
     st.write(name, result)
