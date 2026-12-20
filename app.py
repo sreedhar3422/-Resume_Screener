@@ -1,4 +1,5 @@
 import streamlit as st
+import pandas as pd
 if 'selected_list' not in st.session_state:
     st.session_state.selected_list=[]
 def check(exp,skills):
@@ -20,3 +21,7 @@ if st.button("Check"):
         st.error("Rejected")
 st.subheader('Selected Candidates List')
 st.table(st.session_state.selected_list)
+if len(st.session_state.selected_list)>0:
+    df=pd.DataFrame(st.session_state.selected_list)
+    csv=df.to_csv(index=False)
+    st.download_button('Download Selected List as CSV',csv,'selected_candidates.csv','text/csv')
