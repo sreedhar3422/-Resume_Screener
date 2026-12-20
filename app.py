@@ -1,4 +1,6 @@
 import streamlit as st
+if 'selected_list' not in st.session_state:
+    st.session_state.selected_list=[]
 def check(exp,skills):
     if exp > 1 and 'python' in skills.lower():
         return "Selected"
@@ -13,5 +15,8 @@ if st.button("Check"):
     st.write(name, result)
     if result == "Selected":
         st.success("Selected!")
+        st.session_state.selected_list.append({'Name':name,'Experience':exp,'skills':skills})
     else:
         st.error("Rejected")
+st.subheader('Selected Candidates List')
+st.table(st.session_state.selected_list)
